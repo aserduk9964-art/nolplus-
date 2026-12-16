@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1723">
+<title>Ноль+</title>
+<style>
+  :root{
+    --bg:#0f1723; --card:#1a2433; --card2:#20304a; --line:#2c3d57;
+    --text:#eaf1fb; --muted:#93a5c0; --accent:#4cc38a; --accent2:#4cc3a0;
+    --warn:#f0b34e; --danger:#ef7d76; --blue:#6ea8fe;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh;
+    padding:16px 16px 40px; line-height:1.45;
+  }
+  .wrap{max-width:640px; margin:0 auto;}
+  header{margin-bottom:18px;}
+  h1{font-size:1.45rem; font-weight:700; letter-spacing:.2px;}
+  .sub{color:var(--muted); font-size:.92rem; margin-top:4px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:18px; margin-bottom:14px;
+  }
+  .card h2{font-size:1rem; font-weight:600; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .stat .label{color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.4px;}
+  .stat .value{font-size:1.35rem; font-weight:700; margin-top:3px;}
+  .stat .value.good{color:var(--accent);}
+  .stat .value.warn{color:var(--warn);}
+  .stat .note{color:var(--muted); font-size:.8rem; margin-top:2px;}
+  .bar{height:14px; background:var(--card2); border-radius:8px; overflow:hidden; margin:6px 0 8px;}
+  .bar > div{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:8px; transition:width .5s;}
+  .row{display:flex; justify-content:space-between; font-size:.86rem; color:var(--muted);}
+  .sliderbox{margin-top:14px; padding-top:14px; border-top:1px solid var(--line);}
+  .sliderbox .head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+  .sliderbox .head b{color:var(--text); font-size:1rem;}
+  input[type=range]{width:100%; accent-color:var(--accent); height:28px;}
+  .preview{display:flex; gap:16px; margin-top:8px; flex-wrap:wrap;}
+  .preview div{font-size:.88rem; color:var(--muted);}
+  .preview b{color:var(--accent); display:block; font-size:1.05rem;}
+  form{display:flex; flex-direction:column; gap:10px;}
+  .frow{display:flex; gap:10px;}
+  .frow > *{flex:1;}
+  label{font-size:.8rem; color:var(--muted); display:block; margin-bottom:4px;}
+  input[type=number], input[type=date], select{
+    width:100%; background:var(--card2); border:1px solid var(--line); color:var(--text);
+    border-radius:10px; padding:10px 12px; font-size:1rem; outline:none;
+  }
+  input:focus{border-color:var(--accent);}
+  .btn{
+    background:var(--accent); color:#08240f; border:none; border-radius:10px;
+    padding:12px 16px; font-size:1rem; font-weight:700; cursor:pointer; transition:filter .15s;
+  }
+  .btn:hover{filter:brightness(1.08);}
+  .btn.ghost{background:var(--card2); color:var(--text); border:1px solid var(--line); font-weight:500;}
+  .hint{color:var(--muted); font-size:.8rem; margin-top:10px;}
+  details summary{
+    cursor:pointer; color:var(--muted); font-size:.9rem; user-select:none; padding:4px 0;
+  }
+  details{margin-top:12px;}
+  .settings{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;}
+  .settings .full{grid-column:1/-1;}
+  .history{list-style:none;}
+  .history li{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding:10px 0; border-bottom:1px solid var(--line); font-size:.92rem;
+  }
+  .history li:last-child{border-bottom:none;}
+  .history .meta{color:var(--muted); font-size:.78rem;}
+  .badge{
+    font-size:.72rem; padding:2px 8px; border-radius:20px; white-space:nowrap;
+  }
+  .badge.reg{background:#1c3a2a; color:var(--accent);}
+  .badge.extra{background:#3a2c14; color:var(--warn);}
+  .del{
+    background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; padding:4px;
+  }
+  .del:hover{color:var(--danger);}
+  .empty{color:var(--muted); font-size:.88rem; text-align:center; padding:14px 0;}
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(80px);
+    background:var(--card2); border:1px solid var(--line); color:var(--text);
+    padding:10px 18px; border-radius:12px; font-size:.9rem; transition:transform .3s;
+    max-width:90vw; opacity:0; pointer-events:none;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0); opacity:1;}
+  .warnbox{
+    background:#3a2c14; border:1px solid #6b5423; color:#f5d9a3; border-radius:10px;
+    padding:10px 12px; font-size:.85rem; margin-top:10px; display:none;
+  }
+  .cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+  .cal-grid label{display:flex;flex-direction:column;font-size:.82rem;color:#8fa3bf;gap:4px}
+  .cal-grid input{padding:8px;border-radius:10px;border:1px solid #2a3644;background:#101826;color:#e8eef5;width:100%}
+  .cal-h3{font-size:.92rem;color:#8fa3bf;margin:14px 0 4px;font-weight:600}
+  .cal-row{display:flex;gap:8px;margin:6px 0}
+  .cal-row input{flex:1;padding:8px;border-radius:10px;border:1px solid #2a3644;background:#101826;color:#e8eef5;min-width:0}
+  .cal-list{list-style:none;padding:0;margin:4px 0}
+  .cal-item{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:#141c29;border-radius:10px;margin:4px 0;font-size:.9rem}
+  .cal-item .x{cursor:pointer;color:#8fa3bf;padding:0 4px}
+  .cal-out{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700;font-size:.95rem;line-height:1.55}
+  .cal-ok{background:rgba(76,195,138,.12);color:#7fe0b0}
+  .cal-mid{background:rgba(255,196,0,.12);color:#ffd66b}
+  .cal-bad{background:rgba(255,99,99,.12);color:#ff9c9c}
+  .cal-mini{font-size:.78rem;color:#8fa3bf;margin-top:8px;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ноль+</h1>
+    <div class="sub">Доведи долг до нуля — и выведи финансы в плюс</div>
+  </header>
+
+  <!-- Прогресс -->
+  <section class="card">
+    <h2>Прогресс</h2>
+    <div class="bar"><div id="barFill" style="width:0%"></div></div>
+    <div class="row"><span>Погашено</span><span id="paidPct">0%</span></div>
+    <div class="grid" style="margin-top:14px">
+      <div class="stat">
+        <div class="label">Остаток долга</div>
+        <div class="value" id="balanceVal">—</div>
+        <div class="note" id="balanceNote">двойное касание — сверить с банком</div>
+      </div>
+      <div class="stat">
+        <div class="label">Погашено</div>
+        <div class="value" id="paidVal">—</div>
+        <div class="note">с начала учёта</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- План -->
+  <section class="card">
+    <h2>🗓 План погашения</h2>
+    <div class="grid">
+      <div class="stat">
+        <div class="label">Дата закрытия (план)</div>
+        <div class="value good" id="closeDate">—</div>
+        <div class="note" id="closeMonths">—</div>
+      </div>
+      <div class="stat">
+        <div class="label">Процентов вперёд</div>
+        <div class="value warn" id="interestLeft">—</div>
+        <div class="note" id="interestLeftNote">при текущем плане</div>
+      </div>
+    </div>
+
+    <div class="sliderbox">
+      <div class="head">
+        <span>Что если платить на <b id="extraLbl">0 ₽</b> больше?</span>
+      </div>
+      <input type="range" id="extraSlider" min="0" max="10000" step="500" value="0">
+      <div class="preview">
+        <div><b id="slDate">—</b>закрытие</div>
+        <div><b id="slMonths">—</b>раньше базового</div>
+        <div><b id="slSaved">—</b>экономия на процентах</div>
+      </div>
+    </div>
+    <div class="warnbox" id="payWarn"></div>
+  </section>
+
+  <!-- Платёж -->
+  <section class="card">
+    <h2>Внести платёж</h2>
+    <form id="payForm">
+      <div class="frow">
+        <div>
+          <label>Сумма, ₽</label>
+          <input type="number" id="payAmount" inputmode="decimal" placeholder="10000" required>
+        </div>
+        <div>
+          <label>Дата</label>
+          <input type="date" id="payDate" required>
+        </div>
+      </div>
+      <div>
+        <label>Тип платежа</label>
+        <select id="payType">
+          <option value="reg">Обычный платёж</option>
+          <option value="extra">Досрочный (сверх плана)</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Записать и уменьшить долг</button>
+    </form>
+    <div class="hint">💡 Приложение ведёт ваш учёт. Саму сумму досрочного погашения оформляйте в приложении банка — так она гарантированно пойдёт в основной долг.</div>
+    <details>
+      <summary>Настройки кредита</summary>
+      <div class="settings">
+        <div><label>Ставка, % годовых</label><input type="number" id="setRate" step="0.1"></div>
+        <div><label>Обязательный платёж, ₽</label><input type="number" id="setBase"></div>
+        <div class="full"><label>Планирую вносить в месяц, ₽ (платёж + досрочно)</label><input type="number" id="setPlanned"></div>
+        <div class="full"><label>Сумма кредита изначально, ₽ (для процента прогресса)</label><input type="number" id="setOrig"></div>
+        <div class="full"><button class="btn ghost" type="button" id="saveSettings">Сохранить настройки</button></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- История -->
+  <section class="card">
+    <h2>История платежей</h2>
+    <ul class="history" id="historyList"></ul>
+    <div class="empty" id="historyEmpty">Пока пусто — запишите первый платёж</div>
+    <div class="hint" style="margin-top:12px">
+      Записи только в этом браузере, никуда не отправляются. Удалить браузер — удалить историю, поэтому иногда копируйте важное.
+    </div>
+  </section>
+
+  <!-- Календарь денег (v1.1) -->
+  <section class="card" id="calCard">
+    <h2>📅 Календарь денег</h2>
+    <p class="hint">Показывает, хватит ли денег до зарплаты, и не даёт забыть про кредитку — это разрыв «качели».</p>
+    <div class="cal-grid">
+      <label>Доход в месяц (₽)<input type="number" id="calIncome" min="0" step="500"></label>
+      <label>День зарплаты<input type="number" id="calSalDay" min="1" max="31"></label>
+      <label>Буфер безопасности (₽)<input type="number" id="calBuf" min="0" step="500"></label>
+    </div>
+    <div class="cal-h3">Обязательные платежи (кредит учитывается автоматически)</div>
+    <ul class="cal-list" id="calFixedList"></ul>
+    <div class="cal-row"><input id="calFixName" placeholder="Название (еда, связь…)"><input id="calFixAmt" type="number" min="0" placeholder="₽"><button class="btn ghost" onclick="calAddFixed()">＋</button></div>
+    <div class="cal-h3">Траты этого месяца</div>
+    <ul class="cal-list" id="calSpendList"></ul>
+    <div class="cal-row"><input id="calSpendName" placeholder="На что потратила"><input id="calSpendAmt" type="number" min="0" placeholder="₽"><button class="btn ghost" onclick="calAddSpend()">＋</button></div>
+    <div class="cal-h3">💳 Кредитка</div>
+    <div class="cal-grid">
+      <label>Сумма на карте (₽)<input type="number" id="calCardBal" min="0"></label>
+      <label>День погашения<input type="number" id="calCardDue" min="1" max="31"></label>
+    </div>
+    <div class="cal-out" id="calOut">Заполните доход — и календарь заработает</div>
+    <div class="cal-mini">Правило качели: если запас тает ниже буфера — не берите с кредитки на «хотелки», проверьте историю платежей и копилку отказов. Данные хранятся только в этом браузере.</div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const KEY = 'credit_tracker_v1';
+  const todayISO = () => new Date().toISOString().slice(0,10);
+
+  let S = load();
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(raw) return JSON.parse(raw);
+    }catch(e){}
+    return {
+      orig: 180000,
+      balance: 180000,
+      rate: 27.6,
+      basePayment: 9500,
+      planned: 10000,
+      log: []
+    };
+  }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+
+  const fmt = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Math.round(n)) + ' ₽';
+  function monthRu(d){
+    return d.toLocaleDateString('ru-RU', {month:'long', year:'numeric'});
+  }
+
+  // Симуляция: сколько месяцев и процентов при платеже payment
+  function simulate(balance, rate, payment){
+    const r = rate/100/12;
+    let bal = balance, months = 0, interest = 0;
+    if(payment <= bal*r) return null; // не хватает даже на проценты
+    while(bal > 0){
+      const int = bal*r;
+      interest += int;
+      let pay = Math.min(payment, bal + int);
+      bal = bal + int - pay;
+      months++;
+      if(months > 600) return null;
+    }
+    return {months, interest};
+  }
+
+  function closeDate(months){
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth() + months, 1);
+    return monthRu(d);
+  }
+
+  function toast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2600);
+  }
+
+  function render(){
+    // Прогресс
+    const pct = S.orig > 0 ? Math.max(0, Math.min(100, (S.orig - S.balance)/S.orig*100)) : 0;
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('paidPct').textContent = pct.toFixed(1) + '%';
+    document.getElementById('balanceVal').textContent = fmt(S.balance);
+    document.getElementById('paidVal').textContent = fmt(Math.max(0, S.orig - S.balance));
+
+    // План: сравнение плана и базового платежа
+    const base = simulate(S.balance, S.rate, S.basePayment);
+    const plan = simulate(S.balance, S.rate, Math.max(S.planned, S.basePayment));
+
+    const warn = document.getElementById('payWarn');
+    if(!base){
+      warn.style.display = 'block';
+      warn.textContent = '⚠️ Обязательного платежа не хватает даже на проценты — долг растёт. Проверьте платёж в настройках.';
+    } else {
+      warn.style.display = 'none';
+    }
+
+    const eff = plan || base;
+    if(eff){
+      document.getElementById('closeDate').textContent = closeDate(eff.months);
+      document.getElementById('closeMonths').textContent = eff.months + ' мес. при плане ' + fmt(Math.max(S.planned,S.basePayment));
+      document.getElementById('interestLeft').textContent = fmt(eff.interest);
+    }
+
+    // Слайдер "что если"
+    const slider = document.getElementById('extraSlider');
+    const extra = Number(slider.value);
+    document.getElementById('extraLbl').textContent = fmt(extra);
+
+    if(base){
+      let bestDate, bestMonths, savedI;
+      const sc = extra > 0 ? simulate(S.balance, S.rate, S.basePayment + extra) : null;
+      if(sc){
+        bestDate = closeDate(sc.months);
+        bestMonths = base.months - sc.months;
+        savedI = base.interest - sc.interest;
+        document.getElementById('slMonths').textContent = bestMonths + ' мес';
+        document.getElementById('slSaved').textContent = fmt(Math.max(0, savedI));
+      } else {
+        document.getElementById('slMonths').textContent = '—';
+        document.getElementById('slSaved').textContent = '—';
+      }
+      document.getElementById('slDate').textContent = bestDate || '—';
+    }
+
+    // История
+    const list = document.getElementById('historyList');
+    list.innerHTML = '';
+    const sorted = [...S.log].sort((a,b)=> b.date.localeCompare(a.date));
+    if(sorted.length === 0){
+      document.getElementById('historyEmpty').style.display = 'block';
+    } else {
+      document.getElementById('historyEmpty').style.display = 'none';
+    }
+    sorted.forEach((p, i) => {
+      const li = document.createElement('li');
+      const left = document.createElement('div');
+      const right = document.createElement('div');
+      right.style.textAlign = 'right';
+      const d = new Date(p.date + 'T00:00:00');
+      left.innerHTML = '<div><b>' + fmt(p.amount) + '</b> <span class="badge ' + (p.type==='extra'?'extra':'reg') + '">' + (p.type==='extra'?'досрочно':'платёж') + '</span></div>' +
+                       '<div class="meta">' + d.toLocaleDateString('ru-RU') + (p.note ? ' · ' + p.note : '') + '</div>';
+      const btn = document.createElement('button');
+      btn.className = 'del';
+      btn.textContent = '✕';
+      btn.title = 'Удалить запись';
+      btn.onclick = () => {
+        // вернуть сумму в баланс
+        S.balance = S.balance + p.amount;
+        S.log.splice(S.log.indexOf(p), 1);
+        save(); render();
+        toast('Запись удалена, сумма вернулась в остаток');
+      };
+      right.appendChild(btn);
+      li.appendChild(left); li.appendChild(right);
+      list.appendChild(li);
+    });
+  }
+
+  // Форма платежа
+  document.getElementById('payForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const amount = Number(document.getElementById('payAmount').value);
+    const date = document.getElementById('payDate').value;
+    const type = document.getElementById('payType').value;
+    if(!(amount > 0) || !date) return;
+    S.balance = Math.max(0, S.balance - amount);
+    S.log.push({amount, date, type, note:''});
+    save(); render();
+    document.getElementById('payAmount').value = '';
+    document.getElementById('payDate').value = todayISO();
+    toast(type === 'extra'
+      ? 'Досрочный платёж записан: ' + fmt(amount)
+      : 'Платёж записан: ' + fmt(amount));
+  });
+
+  // Слайдер
+  document.getElementById('extraSlider').addEventListener('input', render);
+
+  // Синхронизация остатка через настройки: здесь тоже поле для правки баланса
+  document.getElementById('saveSettings').addEventListener('click', function(){
+    S.rate = Number(document.getElementById('setRate').value) || S.rate;
+    S.basePayment = Number(document.getElementById('setBase').value) || S.basePayment;
+    S.planned = Number(document.getElementById('setPlanned').value) || S.planned;
+    S.orig = Number(document.getElementById('setOrig').value) || S.orig;
+    save(); render(); toast('Настройки сохранены');
+  });
+
+  // Долгое касание остатка = правка вручную (сверка с банком)
+  document.getElementById('balanceVal').addEventListener('dblclick', function(){
+    const v = prompt('Остаток долга по данным банка, ₽:', Math.round(S.balance));
+    if(v !== null && Number(v) > 0){ S.balance = Number(v); save(); render(); toast('Остаток обновлён по банку'); }
+  });
+
+  // Инициализация полей настроек
+  document.getElementById('setRate').value = S.rate;
+  document.getElementById('setBase').value = S.basePayment;
+  document.getElementById('setPlanned').value = S.planned;
+  document.getElementById('setOrig').value = S.orig;
+  document.getElementById('payDate').value = todayISO();
+
+
+  // ---------- Календарь денег (v1.1) ----------
+  const CK = 'nolplus_cal_v1';
+  function loadCal(){
+    try{ const r = localStorage.getItem(CK); if(r) return JSON.parse(r); }catch(e){}
+    return { income: 0, salDay: 1, buf: 3000, fixed: [], cardBal: 0, cardDue: 30, spends: [] };
+  }
+  let C = loadCal();
+  function saveCal(){ localStorage.setItem(CK, JSON.stringify(C)); }
+
+  window.calAddFixed = function(){
+    const n = document.getElementById('calFixName').value.trim();
+    const a = parseFloat(document.getElementById('calFixAmt').value);
+    if(!n || !(a > 0)) { toast('Введите название и сумму'); return; }
+    C.fixed.push({ n: n, a: a });
+    document.getElementById('calFixName').value = '';
+    document.getElementById('calFixAmt').value = '';
+    saveCal(); renderCal(); toast('Обязательный платёж добавлен');
+  };
+  window.calAddSpend = function(){
+    const n = document.getElementById('calSpendName').value.trim();
+    const a = parseFloat(document.getElementById('calSpendAmt').value);
+    if(!n || !(a > 0)) { toast('Введите описание и сумму'); return; }
+    const m = new Date().toISOString().slice(0,7);
+    C.spends.push({ n: n, a: a, m: m });
+    document.getElementById('calSpendName').value = '';
+    document.getElementById('calSpendAmt').value = '';
+    saveCal(); renderCal(); toast('Трата записана');
+  };
+  window.calDel = function(type, i){
+    if(type === 'f') C.fixed.splice(i,1);
+    else C.spends.splice(i,1);
+    saveCal(); renderCal(); toast('Удалено');
+  };
+
+  function nextDate(day){
+    const n = new Date();
+    let d = new Date(n.getFullYear(), n.getMonth(), day);
+    if(d.getTime() < new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime()) d.setMonth(d.getMonth()+1);
+    return d;
+  }
+
+  function renderCal(){
+    const g = id => document.getElementById(id);
+    ['calIncome','calSalDay','calBuf','calCardBal','calCardDue'].forEach(id=>{
+      const el = g(id); if(!el || el.value !== '') return;
+    });
+    g('calIncome').value = C.income || '';
+    g('calSalDay').value = C.salDay;
+    g('buf') && 0; // no-op
+    g('calBuf').value = C.buf;
+    g('calCardBal').value = C.cardBal || '';
+    g('calCardDue').value = C.cardDue;
+
+    const fixedList = g('calFixedList');
+    fixedList.innerHTML = '';
+    C.fixed.forEach((f,i)=>{
+      const li = document.createElement('li');
+      li.className = 'cal-item';
+      li.innerHTML = '<span>'+f.n+'</span><span>'+fmt(f.a)+' <span class="x" onclick="calDel(\'f\','+i+')">✕</span></span>';
+      fixedList.appendChild(li);
+    });
+    const spendList = g('calSpendList');
+    spendList.innerHTML = '';
+    const mk = new Date().toISOString().slice(0,7);
+    C.spends.filter(s=>s.m===mk).forEach((s,i)=>{
+      const li = document.createElement('li');
+      li.className = 'cal-item';
+      li.innerHTML = '<span>'+s.n+'</span><span>'+fmt(s.a)+' <span class="x" onclick="calDel(\'s\','+i+')">✕</span></span>';
+      spendList.appendChild(li);
+    });
+
+    if(!(C.income > 0)){ g('calOut').className = 'cal-out'; g('calOut').textContent = 'Заполните доход — и календарь заработает'; return; }
+
+    const n = new Date();
+    const spent = C.spends.filter(s=>s.m===mk).reduce((s,x)=>s+x.a,0);
+    const fixedSum = C.fixed.reduce((s,x)=>s+x.a,0) + S.planned;
+    const free = C.income - fixedSum - spent;
+
+    const ns = nextDate(C.salDay);
+    const dSal = Math.max(0, Math.ceil((ns - n)/86400000));
+
+    let msg, cls = 'cal-out ';
+    if(free < 0){ cls += 'cal-bad'; msg = '🚨 Не хватает '+fmt(-free)+' — до зарплаты '+dSal+' дн. Сожмите траты и не берите с кредитки на «хотелки».'; }
+    else if(free < C.buf){ cls += 'cal-mid'; msg = '⚠️ Впритык: свободно '+fmt(free)+' на '+dSal+' дн. (буфер '+fmt(C.buf)+'). Внимательно с кредиткой.'; }
+    else { cls += 'cal-ok'; msg = '✅ До зарплаты '+dSal+' дн. — запас '+fmt(free)+' (из них буфер '+fmt(C.buf)+'). Можно дышать.'; }
+
+    if(C.cardBal > 0){
+      const nd = nextDate(C.cardDue);
+      const dDue = Math.max(0, Math.ceil((nd - n)/86400000));
+      msg += '<br>💳 Кредитка: гасить '+fmt(C.cardBal)+' до '+nd.getDate()+'-го — через '+dDue+' дн.';
+      if(C.cardBal > free){ msg += '<br><b>Запаса не хватает на погашение кредитки ('+fmt(C.cardBal > free ? C.cardBal - free : 0)+' дефицита)</b> — сократите траты или перенесите часть на копилку отказов.'; }
+    }
+    g('calOut').className = cls;
+    g('calOut').innerHTML = msg;
+  }
+  render();
+  renderCal();
+})();
+
+</script>
+</body>
+</html>

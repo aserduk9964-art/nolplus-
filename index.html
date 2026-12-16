@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ноль+ — доведи долг до нуля и выведи финансы в плюс</title>
+<style>
+  :root{
+    --bg:#0d0b14; --surface:#181427; --surface2:#221c38; --line:#322a4d;
+    --text:#efeafc; --muted:#a89ec8; --accent:#9d7bff; --accent2:#c084fc; --accent-ink:#170f33;
+    --pad-1:8px; --pad-2:16px; --pad-3:24px; --pad-4:40px; --pad-5:72px;
+    --content:720px; --radius:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65;
+    padding:var(--pad-4) var(--pad-2);
+  }
+  main, header, footer{max-width:var(--content); margin:0 auto;}
+  a{color:var(--accent2);}
+  a:focus-visible, summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;}
+  h1{font-size:clamp(1.7rem, 5.5vw, 2.6rem); line-height:1.18; font-weight:800; letter-spacing:.2px;
+     background:linear-gradient(92deg, var(--text) 55%, var(--accent2)); -webkit-background-clip:text; background-clip:text; color:var(--text);}
+  h2{font-size:clamp(1.25rem, 3.5vw, 1.6rem); margin:0 0 var(--pad-2);}
+  h3{font-size:1.05rem; margin:0 0 6px; color:var(--accent2);}
+  .lead{color:var(--muted); font-size:1.06rem; max-width:56ch; margin-top:var(--pad-2);}
+  section{margin-top:var(--pad-5); padding-top:var(--pad-4); border-top:1px solid var(--line);}
+  section:first-of-type{border-top:none; padding-top:0;}
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--pad-3);}
+  .brand{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:var(--pad-5);}
+  .brand-left{display:flex; align-items:center; gap:12px;}
+  .brand .name{font-weight:800; font-size:1.1rem; letter-spacing:.4px;}
+  .brand .tag{color:var(--muted); font-size:.85rem;}
+  .badge{display:inline-block; background:linear-gradient(90deg, var(--accent), var(--accent2)); color:var(--accent-ink); font-weight:700; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; padding:4px 12px; border-radius:999px;}
+  .ctas{display:flex; gap:var(--pad-2); flex-wrap:wrap; margin-top:var(--pad-3);}
+  .ctas a{background:linear-gradient(90deg, var(--accent), var(--accent2)); color:var(--accent-ink); text-decoration:none; font-weight:800; padding:13px 24px; border-radius:999px;}
+  .ctas a.ghost{background:transparent; color:var(--text); border:1px solid var(--line);}
+  ol.pillars{list-style:none; counter-reset:p; display:grid; gap:var(--pad-2); margin-top:var(--pad-3);}
+  ol.pillars li{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--pad-3); counter-increment:p;}
+  ol.pillars li::before{content:counter(p); display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:10px; background:linear-gradient(135deg, var(--accent), var(--accent2)); color:var(--accent-ink); font-weight:800; margin-right:10px;}
+  ul.features{margin:var(--pad-2) 0 0; list-style:none;}
+  ul.features li{padding:12px 0; border-bottom:1px solid var(--line); display:flex; gap:12px;}
+  ul.features li:last-child{border-bottom:none;}
+  ul.features .marker{color:var(--accent); flex:0 0 auto;}
+  table{width:100%; border-collapse:collapse; margin-top:var(--pad-2); background:var(--surface);}
+  th, td{border:1px solid var(--line); padding:10px 12px; text-align:left; font-size:.95rem;}
+  th{color:var(--muted); font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.4px;}
+  tbody tr:hover{background:var(--surface2);}
+  .figure{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px; margin-top:var(--pad-3);}
+  .note{color:var(--muted); font-size:.85rem; margin-top:var(--pad-2);}
+  blockquote{font-size:1.12rem; border-left:3px solid var(--accent); background:linear-gradient(90deg, rgba(157,123,255,.12), transparent 70%); padding:12px 0 12px 18px; margin-top:var(--pad-3); border-radius:0 12px 12px 0;}
+  footer{margin-top:var(--pad-5); padding-top:var(--pad-3); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem;}
+  @media (max-width:560px){ body{padding:var(--pad-3) var(--pad-2);} section{margin-top:var(--pad-4); padding-top:var(--pad-3);} .brand{margin-bottom:var(--pad-3);} }
+  @media print{ body{background:#fff; color:#000;} h1{color:#000; background:none;} .panel, ol.pillars li, table{background:#fff;} .ctas a{border:1px solid #000;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-left">
+      <svg width="40" height="40" viewBox="0 0 44 44" role="img" aria-label="Логотип Ноль+">
+        <rect x="1" y="1" width="42" height="42" rx="10" fill="#221c38" stroke="#322a4d"/>
+        <text x="17" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#efeafc">0</text>
+        <text x="31" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#9d7bff">+</text>
+      </svg>
+      <div>
+        <div class="name">Ноль+</div>
+        <div class="tag">веб-приложение (PWA) личных финансов</div>
+      </div>
+    </div>
+    <span class="badge">офлайн · приватно</span>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="hero">
+    <h1 id="hero">Доведи долг до нуля — и&nbsp;выведи финансы в&nbsp;плюс</h1>
+    <p class="lead">«Ноль+» — персональный финансовый трекер, который превращает абстрактный долг
+    в понятную дорогу с датой финиша. Разрывает «качель» между зарплатой и кредиткой — и экономия
+    на лишних тратах становится топливом для досрочного погашения.</p>
+    <div class="ctas">
+      <a href="#features">Возможности</a>
+      <a href="app.html">Открыть приложение</a>
+      <a class="ghost" href="#install">Как установить</a>
+    </div>
+    <div class="figure" role="img" aria-label="Маршрут погашения: от 180 000 рублей сегодня к нулю в декабре 2028 года">
+<svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+  <defs><linearGradient id="rgrad" gradientUnits="userSpaceOnUse" x1="60" y1="100" x2="560" y2="100">
+    <stop offset="0" stop-color="#4a3f77"/><stop offset="0.55" stop-color="#9d7bff"/><stop offset="1" stop-color="#c084fc"/>
+  </linearGradient></defs>
+  <line x1="60" y1="100" x2="560" y2="100" stroke="url(#rgrad)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="560" y1="100" x2="640" y2="100" stroke="#322a4d" stroke-width="3" stroke-dasharray="6 8"/>
+  <circle cx="60" cy="100" r="9" fill="#9d7bff"/>
+  <circle cx="60" cy="100" r="3.5" fill="#efeafc"/>
+  <text x="60" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#efeafc">Сегодня · 180 000 ₽</text>
+  <text x="60" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#a89ec8">остаток долга</text>
+  <rect x="300" y="90" width="20" height="20" transform="rotate(45 310 100)" fill="#9d7bff"/>
+  <text x="310" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#a89ec8">каждый платёж двигает финиш ближе</text>
+  <line x1="640" y1="100" x2="640" y2="56" stroke="#efeafc" stroke-width="3"/>
+  <path d="M640 56 L678 67 L640 78 Z" fill="url(#rgrad)"/>
+  <text x="640" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#c084fc">0 ₽ · декабрь 2028</text>
+</svg>
+</div>
+  </section>
+
+  <section aria-labelledby="about">
+    <h2 id="about">Три опоры одного маршрута</h2>
+    <ol class="pillars">
+      <li><h3>Долг к нулю</h3>План погашения с датой закрытия и эффектом каждого платежа в месяцах
+      и рублях процентов. Кредит перестаёт быть абстракцией — становится дорогой с видимым финишем.</li>
+      <li><h3>Финансы в плюс</h3>Отказы от лишних трат фиксируются в копилке: «не купил — сэкономил —
+      направил в досрочный платёж». Экономия не просто лежит, она ускоряет погашение.</li>
+      <li><h3>Качель разорвана</h3>Календарь денег отвечает на главный вопрос: «хватит ли до зарплаты?» —
+      и держит дедлайн кредитки на виду: сколько вернуть и через сколько дней. Проблема не в карте,
+      а в забытом 30-м числе.</li>
+    </ol>
+    <div class="figure" role="img" aria-label="Копилка: монеты падают в щель, а накопленное идёт в досрочный платёж по кредиту">
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+  <defs><linearGradient id="pig" gradientUnits="userSpaceOnUse" x1="270" y1="50" x2="490" y2="220">
+    <stop offset="0" stop-color="#9d7bff"/><stop offset="1" stop-color="#c084fc"/>
+  </linearGradient></defs>
+  <path d="M540 28 Q490 18 412 40" fill="none" stroke="#322a4d" stroke-width="2" stroke-dasharray="5 6"/>
+  <ellipse cx="380" cy="135" rx="125" ry="88" fill="url(#pig)"/>
+  <rect x="350" y="48" width="70" height="10" rx="5" fill="#170f33"/>
+  <path d="M300 58 L338 34 L352 70 Z" fill="#6d4fd0"/>
+  <ellipse cx="268" cy="125" rx="30" ry="24" fill="#b28ffb"/>
+  <circle cx="258" cy="122" r="3.5" fill="#170f33"/>
+  <circle cx="278" cy="122" r="3.5" fill="#170f33"/>
+  <circle cx="312" cy="108" r="5" fill="#170f33"/>
+  <rect x="312" y="206" width="26" height="22" rx="9" fill="#6d4fd0"/>
+  <rect x="432" y="206" width="26" height="22" rx="9" fill="#6d4fd0"/>
+  <path d="M504 108 q22 -8 30 6 q-8 2 -12 12" fill="none" stroke="#9d7bff" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#170f33" stroke-width="2">
+    <circle cx="515" cy="46" r="16" fill="#c084fc"/>
+    <circle cx="515" cy="46" r="9" fill="none" stroke="#8a4fd8"/>
+    <circle cx="468" cy="30" r="16" fill="#9d7bff"/>
+    <circle cx="468" cy="30" r="9" fill="none" stroke="#6d4fd0"/>
+    <circle cx="412" cy="42" r="16" fill="#c084fc"/>
+    <circle cx="412" cy="42" r="9" fill="none" stroke="#8a4fd8"/>
+  </g>
+  <text x="360" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#a89ec8">не купил — сэкономил — направил в досрочный платёж</text>
+</svg>
+</div>
+  </section>
+
+  <section aria-labelledby="features">
+    <h2 id="features">Возможности</h2>
+    <ul class="features">
+      <li><span class="marker">◆</span><span><b>Карточка кредита</b> — остаток, ставка, обязательный платёж.</span></li>
+      <li><span class="marker">◆</span><span><b>Прогресс</b> — сколько долга уже закрыто, в процентах и рублях.</span></li>
+      <li><span class="marker">◆</span><span><b>Калькулятор плана</b> — дата закрытия и оставшиеся проценты при выбранном взносе.</span></li>
+      <li><span class="marker">◆</span><span><b>Слайдер «что если»</b> — подвинул ползунок и сразу увидел новый срок и экономию.</span></li>
+      <li><span class="marker">◆</span><span><b>Календарь денег</b> — честный вердикт в один цвет: «до зарплаты хватит с запасом», «впритык» или «не хватает».</span></li>
+      <li><span class="marker">◆</span><span><b>Дедлайн кредитки</b> — обратный отсчёт до дня погашения и сумма к возврату: грейс-период работает на вас.</span></li>
+      <li><span class="marker">◆</span><span><b>Запись платежей</b> — обычные и досрочные, с историей операций.</span></li>
+      <li><span class="marker">◆</span><span><b>Модуль «Экономия»</b> — фиксация отказов от лишних трат и накопленный итог.</span></li>
+      <li><span class="marker">◆</span><span><b>Работа офлайн</b> — приложение живёт на устройстве, интернет не нужен.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="math">
+    <h2 id="math">Как это работает: личный пример автора</h2>
+    <table>
+      <caption class="note">Пример расчёта на реальном кредите автора проекта. Остаток — 180 000 ₽, ставка — 27,6% годовых.</caption>
+      <thead>
+        <tr><th scope="col">Платёж в месяц</th><th scope="col">Закрытие</th><th scope="col">Переплата</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>9 500 ₽ (только по графику)</td><td>февраль 2029</td><td>≈ 59 000 ₽</td></tr>
+        <tr><td>10 000 ₽</td><td>декабрь 2028</td><td>≈ 55 000 ₽</td></tr>
+        <tr><td>12 500 ₽</td><td>июнь 2028</td><td>≈ 41 000 ₽</td></tr>
+      </tbody>
+    </table>
+    <div class="figure" role="img" aria-label="График: как тает долг при платежах 9 500, 10 000 и 12 500 рублей в месяц">
+<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+  <defs><linearGradient id="cgrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#9d7bff"/><stop offset="1" stop-color="#c084fc"/>
+  </linearGradient></defs>
+  <text x="24" y="26" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#efeafc">Как тает долг по месяцам</text>
+  <g stroke="#322a4d" stroke-width="1">
+    <line x1="40" y1="210" x2="676" y2="210"/>
+    <line x1="40" y1="153" x2="676" y2="153" stroke-dasharray="2 6"/>
+    <line x1="40" y1="97"  x2="676" y2="97"  stroke-dasharray="2 6"/>
+    <line x1="40" y1="40"  x2="676" y2="40"  stroke-dasharray="2 6"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#a89ec8" text-anchor="end">
+    <text x="34" y="214">0</text>
+    <text x="34" y="157">60 тыс</text>
+    <text x="34" y="101">120 тыс</text>
+    <text x="34" y="44">180 тыс</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#a89ec8" text-anchor="middle">
+    <text x="40" y="228">0</text><text x="166" y="228">6</text><text x="292" y="228">12</text>
+    <text x="418" y="228">18</text><text x="544" y="228">24</text><text x="670" y="228">30</text>
+    <text x="358" y="244">месяцев</text>
+  </g>
+  <polyline points="40,40 61,45 82,50 103,56 124,61 145,67 166,72 187,78 208,84 229,90 250,96 271,103 292,109 313,116 334,123 355,129 376,137 397,144 418,151 439,159 460,167 481,175 502,183 523,191 544,200 565,209 586,210"  fill="none" stroke="#7a6fa0" stroke-width="2"   stroke-dasharray="5 5"/>
+  <polyline points="40,40 61,46 82,51 103,57 124,63 145,69 166,75 187,82 208,88 229,95 250,101 271,108 292,115 313,123 334,130 355,138 376,146 397,154 418,162 439,170 460,179 481,187 502,196 523,205 544,210"  fill="none" stroke="#efeafc" stroke-width="2.5"/>
+  <polyline points="40,40 61,48 82,56 103,64 124,73 145,81 166,90 187,99 208,108 229,118 250,128 271,138 292,148 313,158 334,169 355,180 376,191 397,202 418,210" fill="none" stroke="url(#cgrad)" stroke-width="4"/>
+  <circle cx="586" cy="210" r="5" fill="#7a6fa0"/>
+  <circle cx="544" cy="210" r="5" fill="#efeafc"/>
+  <circle cx="418" cy="210" r="6" fill="#9d7bff"/>
+<rect x="452" y="44" width="224" height="80" rx="10" fill="#181427" stroke="#322a4d"/>
+  <circle cx="468" cy="66" r="5" fill="#c084fc"/>
+  <text x="482" y="71" font-family="Arial, sans-serif" font-size="12.5" fill="#efeafc">12 500 ₽ — июнь 2028</text>
+  <circle cx="468" cy="88" r="5" fill="#efeafc"/>
+  <text x="482" y="93" font-family="Arial, sans-serif" font-size="12.5" fill="#efeafc">10 000 ₽ — дек 2028</text>
+  <circle cx="468" cy="110" r="5" fill="#7a6fa0"/>
+  <text x="482" y="115" font-family="Arial, sans-serif" font-size="12.5" fill="#efeafc">9 500 ₽ — фев 2029</text>
+</svg>
+</div>
+    <blockquote>Проценты начисляются на остаток долга каждый день — поэтому каждый досрочный рубль
+    экономит почти рубль процентов.</blockquote>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Приватность как принцип</h2>
+    <div class="panel">
+      <p>Финансовые данные никуда не отправляются и никому не видны: приложение хранит их только
+      на устройстве пользователя. Без регистрации, без аккаунтов, без сбора статистики.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="install">
+    <h2 id="install">Как установить</h2>
+    <ol style="margin-left:var(--pad-4)">
+      <li>Нажмите «Открыть приложение» — трекер запустится прямо здесь.</li>
+      <li>В открывшейся странице выберите «Добавить на главный экран» (Safari: «Поделиться» → «На экран „Домой“»).</li>
+      <li>Готово: «Ноль+» открывается с иконки, как обычное приложение, и работает без интернета.</li>
+    </ol>
+    <p class="note">Приложение работает офлайн: все данные остаются на вашем устройстве и никуда не отправляются.</p>
+  </section>
+</main>
+
+<footer>
+  «Ноль+» · персональный проект, создаётся и используется автором с первой цели — погашение
+  собственного кредита. 2026.
+</footer>
+</body>
+</html>
